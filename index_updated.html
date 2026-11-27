@@ -1,0 +1,3631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8fafc">
+    <meta name="description" content="سياسة الخصوصية لتطبيق حاسبة المعدل الجامعي. تعرف على كيفية التعامل مع المعلومات والبيانات، وحقوق المستخدم، وحماية الخصوصية.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="فريق حاسبة المعدل الجامعي">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="سياسة الخصوصية | حاسبة المعدل الجامعي">
+    <meta property="og:description" content="تعرف على سياسة الخصوصية وكيفية حماية معلوماتك عند استخدام تطبيق حاسبة المعدل الجامعي.">
+    <title>سياسة الخصوصية | حاسبة المعدل الجامعي</title>
+
+    <style>
+        /* =========================================
+           1. CSS VARIABLES & DESIGN SYSTEM
+        ========================================= */
+
+        :root {
+            color-scheme: light;
+
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-soft: #eef2ff;
+
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --surface-secondary: #f1f5f9;
+
+            --text-primary: #172033;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+
+            --success: #059669;
+            --success-soft: #ecfdf5;
+
+            --warning: #d97706;
+            --warning-soft: #fffbeb;
+
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.035);
+            --shadow-md: 0 8px 30px rgba(15, 23, 42, 0.055);
+
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+
+            --container-width: 1120px;
+
+            --transition: 0.25s ease;
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+
+            --primary: #818cf8;
+            --primary-hover: #a5b4fc;
+            --primary-soft: #25264b;
+
+            --background: #0b1120;
+            --surface: #111a2c;
+            --surface-secondary: #182338;
+
+            --text-primary: #f1f5f9;
+            --text-secondary: #a6b4c9;
+            --text-muted: #77869c;
+
+            --border: #263449;
+            --border-strong: #35465e;
+
+            --success: #34d399;
+            --success-soft: #10352e;
+
+            --warning: #fbbf24;
+            --warning-soft: #382c13;
+
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+            --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* =========================================
+           2. RESET & BASE
+        ========================================= */
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px;
+        }
+
+        body {
+            font-family:
+                "Segoe UI",
+                Tahoma,
+                Arial,
+                sans-serif;
+
+            background: var(--background);
+            color: var(--text-primary);
+
+            font-size: 15px;
+            line-height: 1.9;
+
+            min-height: 100vh;
+
+            transition:
+                background var(--transition),
+                color var(--transition);
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 4px;
+        }
+
+        ::selection {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* =========================================
+           3. HEADER
+        ========================================= */
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            width: 100%;
+
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+
+            transition:
+                background var(--transition),
+                border-color var(--transition);
+        }
+
+        .header-inner {
+            max-width: var(--container-width);
+            margin: auto;
+            padding: 0 24px;
+
+            height: 76px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 43px;
+            height: 43px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #4338ca);
+
+            border-radius: 13px;
+
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        .brand-logo svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .brand-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .brand-name {
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.5;
+
+            white-space: nowrap;
+        }
+
+        .brand-description {
+            font-size: 11px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        /* =========================================
+           LANGUAGE SWITCHER (GTranslate)
+        ========================================= */
+
+        .gtranslate_wrapper {
+            display: inline-flex;
+            align-items: center;
+            min-width: 118px;
+            direction: ltr;
+        }
+
+        .gtranslate_wrapper select,
+        .gtranslate_wrapper .gt_selector {
+            width: 100%;
+            min-height: 42px;
+            padding: 0 34px 0 12px;
+            color: var(--text-primary);
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            outline-offset: 3px;
+        }
+
+        .gtranslate_wrapper select:focus-visible,
+        .gtranslate_wrapper .gt_selector:focus-visible {
+            outline: 3px solid var(--primary);
+        }
+
+        .gtranslate_wrapper select:hover,
+        .gtranslate_wrapper .gt_selector:hover {
+            border-color: var(--primary);
+        }
+
+        /* Prevent the translator from changing the page's layout. */
+        .skiptranslate,
+        .goog-te-banner-frame,
+        #goog-gt-tt {
+            display: none !important;
+        }
+
+        body {
+            top: 0 !important;
+        }
+
+        @media (max-width: 700px) {
+            .gtranslate_wrapper {
+                min-width: 104px;
+            }
+
+            .gtranslate_wrapper select,
+            .gtranslate_wrapper .gt_selector {
+                min-height: 40px;
+                font-size: 11px;
+                padding-left: 8px;
+            }
+        }
+
+        .icon-button {
+            width: 42px;
+            height: 42px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            color: var(--text-secondary);
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+
+            transition: all var(--transition);
+        }
+
+        .icon-button:hover {
+            color: var(--primary);
+            background: var(--primary-soft);
+            border-color: var(--primary);
+        }
+
+        .icon-button svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        /* =========================================
+           4. HERO SECTION
+        ========================================= */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+
+            padding: 78px 24px 66px;
+
+            background:
+                radial-gradient(
+                    ellipse at 85% 10%,
+                    rgba(99, 102, 241, 0.09),
+                    transparent 40%
+                ),
+                radial-gradient(
+                    ellipse at 10% 90%,
+                    rgba(79, 70, 229, 0.06),
+                    transparent 35%
+                );
+        }
+
+        .hero-inner {
+            max-width: var(--container-width);
+            margin: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+
+            margin-bottom: 25px;
+
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            transition: color var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb-separator {
+            color: var(--text-muted);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 6px 13px;
+
+            color: var(--primary);
+
+            background: var(--primary-soft);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+
+            border-radius: 50px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            margin-bottom: 20px;
+        }
+
+        .hero-badge svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.4;
+
+            font-weight: 850;
+            letter-spacing: -1.2px;
+
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            max-width: 660px;
+
+            color: var(--text-secondary);
+
+            font-size: 16px;
+            line-height: 2;
+
+            margin-bottom: 30px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 10px 15px;
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            box-shadow: var(--shadow-sm);
+
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .meta-item svg {
+            width: 17px;
+            height: 17px;
+            color: var(--primary);
+        }
+
+        .meta-item strong {
+            color: var(--text-primary);
+        }
+
+        /* =========================================
+           5. MAIN LAYOUT
+        ========================================= */
+
+        .main-container {
+            max-width: var(--container-width);
+
+            margin: -8px auto 0;
+            padding: 0 24px 80px;
+
+            display: grid;
+            grid-template-columns: 265px minmax(0, 1fr);
+
+            gap: 28px;
+
+            align-items: start;
+        }
+
+        /* =========================================
+           6. TABLE OF CONTENTS
+        ========================================= */
+
+        .sidebar {
+            position: sticky;
+            top: 98px;
+        }
+
+        .toc-card {
+            padding: 22px 16px;
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+
+            border-radius: var(--radius-lg);
+
+            box-shadow: var(--shadow-sm);
+        }
+
+        .toc-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 0 10px 18px;
+
+            font-size: 14px;
+            font-weight: 800;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toc-heading svg {
+            width: 19px;
+            height: 19px;
+            color: var(--primary);
+        }
+
+        .toc-list {
+            list-style: none;
+            margin-top: 13px;
+        }
+
+        .toc-list li {
+            margin-bottom: 3px;
+        }
+
+        .toc-link {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 9px 11px;
+
+            border-radius: 9px;
+
+            color: var(--text-secondary);
+
+            font-size: 12px;
+            font-weight: 550;
+
+            transition: all var(--transition);
+        }
+
+        .toc-link:hover {
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .toc-link.active {
+            color: var(--primary);
+            background: var(--primary-soft);
+            font-weight: 750;
+        }
+
+        .toc-link.active::before {
+            content: "";
+
+            position: absolute;
+            right: 0;
+            top: 25%;
+
+            width: 3px;
+            height: 50%;
+
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        .toc-number {
+            width: 23px;
+            height: 23px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            background: var(--surface-secondary);
+
+            border-radius: 7px;
+
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .toc-link.active .toc-number {
+            color: white;
+            background: var(--primary);
+        }
+
+        /* =========================================
+           7. PRIVACY CONTENT
+        ========================================= */
+
+        .content {
+            min-width: 0;
+        }
+
+        .intro-card {
+            padding: 25px;
+
+            margin-bottom: 22px;
+
+            background: var(--surface);
+
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+
+            box-shadow: var(--shadow-sm);
+        }
+
+        .intro-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-bottom: 13px;
+        }
+
+        .intro-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            color: var(--success);
+
+            background: var(--success-soft);
+
+            border-radius: 12px;
+        }
+
+        .intro-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .intro-card h2 {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .intro-card p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        /* =========================================
+           8. POLICY SECTIONS
+        ========================================= */
+
+        .policy-section {
+            padding: 28px;
+
+            margin-bottom: 18px;
+
+            background: var(--surface);
+
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+
+            box-shadow: var(--shadow-sm);
+
+            scroll-margin-top: 100px;
+
+            transition:
+                border-color var(--transition),
+                background var(--transition);
+        }
+
+        .policy-section:hover {
+            border-color: var(--border-strong);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            margin-bottom: 19px;
+        }
+
+        .section-icon {
+            width: 43px;
+            height: 43px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            color: var(--primary);
+            background: var(--primary-soft);
+
+            border-radius: 12px;
+        }
+
+        .section-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .section-heading-text {
+            flex: 1;
+        }
+
+        .section-number {
+            display: block;
+
+            color: var(--text-muted);
+
+            font-size: 10px;
+            font-weight: 750;
+
+            margin-bottom: 2px;
+        }
+
+        .section-heading h2 {
+            font-size: 17px;
+            line-height: 1.6;
+            font-weight: 800;
+        }
+
+        .section-content {
+            color: var(--text-secondary);
+
+            font-size: 13px;
+            line-height: 2.15;
+        }
+
+        .section-content p {
+            margin-bottom: 13px;
+        }
+
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-content ul {
+            padding-right: 22px;
+            margin: 12px 0 16px;
+        }
+
+        .section-content li {
+            padding-right: 4px;
+            margin-bottom: 8px;
+        }
+
+        .section-content li::marker {
+            color: var(--primary);
+        }
+
+        .section-content strong {
+            color: var(--text-primary);
+            font-weight: 750;
+        }
+
+        .subheading {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 800;
+
+            margin: 19px 0 8px;
+        }
+
+        .info-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+
+            padding: 15px 16px;
+
+            margin: 17px 0;
+
+            background: var(--primary-soft);
+            border: 1px solid rgba(99, 102, 241, 0.12);
+
+            border-radius: 12px;
+
+            color: var(--text-secondary);
+
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .info-box svg {
+            width: 19px;
+            height: 19px;
+
+            flex-shrink: 0;
+
+            margin-top: 3px;
+
+            color: var(--primary);
+        }
+
+        .warning-box {
+            background: var(--warning-soft);
+            border-color: rgba(217, 119, 6, 0.15);
+        }
+
+        .warning-box svg {
+            color: var(--warning);
+        }
+
+        .check-list {
+            list-style: none;
+            padding: 0 !important;
+        }
+
+        .check-list li {
+            position: relative;
+            padding-right: 27px;
+        }
+
+        .check-list li::before {
+            content: "✓";
+
+            position: absolute;
+            right: 0;
+            top: 2px;
+
+            width: 18px;
+            height: 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: var(--success);
+            background: var(--success-soft);
+
+            border-radius: 50%;
+
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* =========================================
+           9. CONTACT CARD
+        ========================================= */
+
+        .translation-disclosure {
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            color: var(--text-secondary);
+            background: var(--surface-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 13px;
+        }
+
+        .contact-card {
+            position: relative;
+            overflow: hidden;
+
+            padding: 30px;
+
+            margin-top: 22px;
+
+            color: white;
+
+            background: linear-gradient(135deg, #4338ca, #6366f1);
+
+            border-radius: var(--radius-lg);
+        }
+
+        .contact-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 200px;
+            height: 200px;
+
+            left: -65px;
+            top: -90px;
+
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 0 25px rgba(255,255,255,0.035),
+                0 0 0 50px rgba(255,255,255,0.025);
+        }
+
+        .contact-card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-card h2 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            max-width: 480px;
+
+            color: rgba(255,255,255,0.8);
+
+            font-size: 13px;
+            line-height: 2;
+
+            margin-bottom: 20px;
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 11px 16px;
+
+            color: white;
+
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.25);
+
+            border-radius: 11px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: background var(--transition);
+        }
+
+        .contact-email:hover {
+            background: rgba(255,255,255,0.23);
+        }
+
+        .contact-email svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        /* =========================================
+           10. FOOTER
+        ========================================= */
+
+        .footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-inner {
+            max-width: var(--container-width);
+
+            padding: 35px 24px;
+            margin: auto;
+        }
+
+        .footer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 25px;
+
+            padding-bottom: 25px;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .footer-brand .brand-logo {
+            width: 37px;
+            height: 37px;
+            border-radius: 11px;
+        }
+
+        .footer-brand .brand-logo svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-brand-name {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 12px;
+
+            transition: color var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            padding-top: 20px;
+
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .footer-bottom strong {
+            color: var(--text-secondary);
+        }
+
+        /* =========================================
+           11. BACK TO TOP
+        ========================================= */
+
+        .back-to-top {
+            position: fixed;
+
+            left: 24px;
+            bottom: 25px;
+
+            width: 46px;
+            height: 46px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+            background: var(--primary);
+
+            border: none;
+            border-radius: 14px;
+
+            box-shadow: 0 5px 20px rgba(79, 70, 229, 0.25);
+
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+
+            transition: all var(--transition);
+
+            z-index: 90;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-hover);
+            transform: translateY(-3px);
+        }
+
+        .back-to-top svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        /* =========================================
+           12. TOAST NOTIFICATION
+        ========================================= */
+
+        .toast {
+            position: fixed;
+
+            bottom: 25px;
+            right: 50%;
+
+            transform: translate(50%, 20px);
+
+            padding: 12px 20px;
+
+            color: white;
+            background: #172033;
+
+            border-radius: 12px;
+
+            box-shadow: var(--shadow-md);
+
+            font-size: 12px;
+            font-weight: 650;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: all 0.3s ease;
+
+            z-index: 200;
+        }
+
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(50%, 0);
+        }
+
+        /* =========================================
+           13. RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 220px minmax(0, 1fr);
+                gap: 18px;
+            }
+
+            .policy-section {
+                padding: 23px;
+            }
+
+            .toc-card {
+                padding: 17px 12px;
+            }
+
+            .toc-link {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            html {
+                scroll-padding-top: 85px;
+            }
+
+            .header-inner {
+                height: 66px;
+                padding: 0 17px;
+            }
+
+            .brand-logo {
+                width: 39px;
+                height: 39px;
+            }
+
+            .brand-name {
+                font-size: 14px;
+            }
+
+            .brand-description {
+                font-size: 10px;
+            }
+
+            .icon-button {
+                width: 39px;
+                height: 39px;
+            }
+
+            .hero {
+                padding: 48px 18px 48px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .main-container {
+                display: flex;
+                flex-direction: column;
+
+                padding: 0 17px 55px;
+                margin-top: 0;
+            }
+
+            .sidebar {
+                position: static;
+                width: 100%;
+            }
+
+            .toc-card {
+                padding: 16px;
+            }
+
+            .toc-list {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 4px 8px;
+            }
+
+            .toc-link {
+                font-size: 11px;
+                padding: 8px 7px;
+            }
+
+            .toc-number {
+                width: 21px;
+                height: 21px;
+                font-size: 9px;
+            }
+
+            .content {
+                width: 100%;
+            }
+
+            .intro-card {
+                padding: 21px;
+            }
+
+            .policy-section {
+                padding: 21px;
+                margin-bottom: 13px;
+            }
+
+            .section-heading h2 {
+                font-size: 15px;
+            }
+
+            .section-content {
+                font-size: 12px;
+            }
+
+            .contact-card {
+                padding: 24px;
+            }
+
+            .footer-inner {
+                padding: 28px 18px;
+            }
+
+            .footer-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .footer-links {
+                gap: 16px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .back-to-top {
+                left: 15px;
+                bottom: 17px;
+                width: 42px;
+                height: 42px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .toc-list {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-meta {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .meta-item {
+                width: fit-content;
+            }
+        }
+
+        /* =========================================
+           14. ACCESSIBILITY & REDUCED MOTION
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* =========================================
+           15. PRINT STYLES
+        ========================================= */
+
+        @media print {
+            :root {
+                color-scheme: light;
+
+                --background: #ffffff;
+                --surface: #ffffff;
+                --surface-secondary: #f5f5f5;
+
+                --text-primary: #111827;
+                --text-secondary: #374151;
+                --text-muted: #6b7280;
+
+                --border: #dddddd;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+                font-size: 11pt;
+            }
+
+            .header {
+                position: static;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .header-actions,
+            .sidebar,
+            .back-to-top,
+            .toast,
+            .footer-links,
+            .breadcrumb {
+                display: none !important;
+            }
+
+            .hero {
+                padding: 25px 0;
+                background: none !important;
+            }
+
+            .main-container {
+                display: block;
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+
+            .content {
+                width: 100%;
+            }
+
+            .policy-section,
+            .intro-card {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+
+                break-inside: avoid;
+                page-break-inside: avoid;
+
+                margin-bottom: 15px;
+            }
+
+            .contact-card {
+                background: white !important;
+                color: black !important;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+
+            .contact-card p {
+                color: #333 !important;
+            }
+
+            .contact-email {
+                color: black !important;
+                background: white !important;
+                border: 1px solid #ddd;
+            }
+
+            .footer {
+                margin-top: 25px;
+            }
+
+            .footer-bottom {
+                border-top: 1px solid #ddd;
+            }
+
+            a {
+                text-decoration: none;
+            }
+
+            .policy-section:hover {
+                border-color: #ddd;
+            }
+
+            @page {
+                size: A4;
+                margin: 16mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="header">
+
+        <div class="header-inner">
+
+            <a href="#top" class="brand" aria-label="العودة إلى الصفحة الرئيسية">
+
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="17" rx="3"/>
+                        <path d="M8 2v4M16 2v4M3 10h18"/>
+                        <path d="m8 15 2.5 2.5L16 12"/>
+                    </svg>
+                </div>
+
+                <div class="brand-info">
+                    <span class="brand-name">حاسبة المعدل الجامعي</span>
+                    <span class="brand-description">University GPA Calculator</span>
+                </div>
+
+            </a>
+
+            <div class="header-actions">
+
+                <div
+                    class="gtranslate_wrapper"
+                    aria-label="اختر لغة الصفحة / Choose page language">
+                </div>
+
+                <button
+                    class="icon-button"
+                    id="copyLinkBtn"
+                    type="button"
+                    aria-label="نسخ رابط الصفحة"
+                    title="نسخ رابط الصفحة">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+
+                </button>
+
+                <button
+                    class="icon-button"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="تفعيل الوضع الداكن"
+                    title="تغيير المظهر">
+
+                    <svg id="themeIcon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <section class="hero" id="top">
+
+        <div class="hero-inner">
+
+            <nav class="breadcrumb" aria-label="مسار التنقل">
+
+                <a href="#top">الرئيسية</a>
+
+                <span class="breadcrumb-separator">/</span>
+
+                <span aria-current="page">سياسة الخصوصية</span>
+
+            </nav>
+
+            <div class="hero-badge">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+
+                الخصوصية وحماية البيانات
+
+            </div>
+
+            <h1>
+                سياسة <span>الخصوصية</span>
+            </h1>
+
+            <p class="hero-description">
+
+                خصوصيتك مهمة بالنسبة لنا. توضح هذه الصفحة كيفية تعامل تطبيق
+                حاسبة المعدل الجامعي مع المعلومات والبيانات المرتبطة باستخدامك
+                للتطبيق، والحقوق المتاحة لك فيما يتعلق بخصوصيتك.
+
+            </p>
+
+            <div class="hero-meta">
+
+                <div class="meta-item">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="17" rx="2"/>
+                        <path d="M16 2v4M8 2v4M3 10h18"/>
+                    </svg>
+
+                    <span>
+                        آخر تحديث:
+                        <strong>27 نوفمبر 2026</strong>
+                    </span>
+
+                </div>
+
+                <div class="meta-item">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+
+                    <span>اللغة: العربية</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-container">
+
+        <!-- TABLE OF CONTENTS -->
+
+        <aside class="sidebar">
+
+            <nav class="toc-card" aria-label="جدول محتويات سياسة الخصوصية">
+
+                <div class="toc-heading">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M8 6h13M8 12h13M8 18h13"/>
+                        <path d="M3 6h.01M3 12h.01M3 18h.01"/>
+                    </svg>
+
+                    محتويات السياسة
+
+                </div>
+
+                <ul class="toc-list">
+
+                    <li><a href="#section-1" class="toc-link active"><span class="toc-number">01</span> مقدمة</a></li>
+
+                    <li><a href="#section-2" class="toc-link"><span class="toc-number">02</span> المعلومات التي يجمعها التطبيق</a></li>
+
+                    <li><a href="#section-3" class="toc-link"><span class="toc-number">03</span> المعلومات التي يقدمها المستخدم</a></li>
+
+                    <li><a href="#section-4" class="toc-link"><span class="toc-number">04</span> كيفية استخدام المعلومات</a></li>
+
+                    <li><a href="#section-5" class="toc-link"><span class="toc-number">05</span> تخزين البيانات ومعالجتها</a></li>
+
+                    <li><a href="#section-6" class="toc-link"><span class="toc-number">06</span> مشاركة البيانات</a></li>
+
+                    <li><a href="#section-7" class="toc-link"><span class="toc-number">07</span> خدمات الإعلانات</a></li>
+
+                    <li><a href="#section-8" class="toc-link"><span class="toc-number">08</span> Google AdMob</a></li>
+
+                    <li><a href="#section-9" class="toc-link"><span class="toc-number">09</span> أذونات التطبيق</a></li>
+
+                    <li><a href="#section-10" class="toc-link"><span class="toc-number">10</span> حماية البيانات</a></li>
+
+                    <li><a href="#section-11" class="toc-link"><span class="toc-number">11</span> الاحتفاظ بالبيانات وحذفها</a></li>
+
+                    <li><a href="#section-12" class="toc-link"><span class="toc-number">12</span> خصوصية الأطفال</a></li>
+
+                    <li><a href="#section-13" class="toc-link"><span class="toc-number">13</span> حقوق المستخدم</a></li>
+
+                    <li><a href="#section-14" class="toc-link"><span class="toc-number">14</span> تعديلات السياسة</a></li>
+
+                    <li><a href="#section-15" class="toc-link"><span class="toc-number">15</span> التواصل معنا</a></li>
+
+                </ul>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- POLICY CONTENT -->
+
+        <div class="content">
+
+            <!-- INTRODUCTION -->
+
+            <div class="intro-card">
+
+                <div class="intro-card-header">
+
+                    <div class="intro-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+
+                    </div>
+
+                    <h2>التزامنا بخصوصيتك</h2>
+
+                </div>
+
+                <p>
+
+                    نؤمن بأن استخدام الأدوات التعليمية يجب أن يكون بسيطاً
+                    وآمناً وواضحاً. لذلك نسعى إلى التعامل مع المعلومات
+                    المرتبطة بالتطبيق بمسؤولية وشفافية، وتوضيح طبيعة
+                    البيانات التي قد تتم معالجتها والأغراض التي تستخدم من أجلها.
+
+                </p>
+
+            </div>
+
+
+            <!-- SECTION 1 -->
+
+            <section class="policy-section" id="section-1">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M12 16v-4M12 8h.01"/>
+                            <circle cx="12" cy="12" r="10"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم الأول</span>
+
+                        <h2>مقدمة</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        مرحباً بك في تطبيق <strong>حاسبة المعدل الجامعي
+                        (University GPA Calculator)</strong>.
+
+                        تم إعداد هذا التطبيق لمساعدة الطلبة الجامعيين
+                        على حساب معدلاتهم الدراسية، وتنظيم علامات المواد
+                        والأرصدة والمعاملات، وتسهيل متابعة نتائجهم الأكاديمية.
+
+                    </p>
+
+                    <p>
+
+                        توضح سياسة الخصوصية هذه كيفية تعامل التطبيق مع
+                        المعلومات التي يقدمها المستخدم، والبيانات التي
+                        قد تتم معالجتها أثناء تشغيل التطبيق، بما في ذلك
+                        البيانات المرتبطة بالخدمات الخارجية إذا كانت مستخدمة.
+
+                    </p>
+
+                    <p>
+
+                        باستخدامك للتطبيق، فإنك تقر بأنك اطلعت على هذه
+                        السياسة وفهمت ما تتضمنه من معلومات.
+
+                        إذا كنت لا توافق على أي جزء منها، يمكنك التوقف
+                        عن استخدام التطبيق.
+
+                    </p>
+
+                    <div class="info-box">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+
+                        <span>
+
+                            تنطبق هذه السياسة على تطبيق حاسبة المعدل الجامعي
+                            والخدمات المرتبطة به، وفقاً لطريقة عمل الإصدار
+                            المستخدم فعلياً.
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 2 -->
+
+            <section class="policy-section" id="section-2">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M4 5h16v14H4z"/>
+                            <path d="M8 9h8M8 13h5M8 17h3"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم الثاني</span>
+
+                        <h2>المعلومات التي يجمعها التطبيق</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        تختلف طبيعة المعلومات التي تتم معالجتها بحسب
+                        الميزات المستخدمة وطريقة تنفيذ التطبيق والخدمات
+                        الخارجية المدمجة فيه.
+
+                        لذلك نميز بين البيانات التي يدخلها المستخدم
+                        بنفسه والبيانات التقنية التي قد تتم معالجتها
+                        بواسطة التطبيق أو مزودي الخدمات.
+
+                    </p>
+
+                    <h3 class="subheading">أولاً: بيانات الحساب الأكاديمي</h3>
+
+                    <p>
+
+                        قد يقوم المستخدم بإدخال المعلومات التالية
+                        عند الاستفادة من وظائف حساب المعدل:
+
+                    </p>
+
+                    <ul>
+
+                        <li>علامات المواد الدراسية.</li>
+
+                        <li>معاملات المواد والأرصدة الدراسية.</li>
+
+                        <li>عدد المواد والوحدات التعليمية.</li>
+
+                        <li>معلومات الفصل الدراسي أو السنة الجامعية.</li>
+
+                        <li>النتائج والمعدلات المحسوبة.</li>
+
+                    </ul>
+
+                    <p>
+
+                        هذه المعلومات هي بيانات يقدمها المستخدم بغرض
+                        الاستفادة من الوظائف التعليمية والحسابية للتطبيق.
+
+                    </p>
+
+                    <h3 class="subheading">ثانياً: البيانات التقنية</h3>
+
+                    <p>
+
+                        قد تتم معالجة بعض المعلومات التقنية عند استخدام
+                        التطبيق، وذلك بحسب الخدمات والمكتبات البرمجية
+                        المستخدمة فعلياً، ومنها:
+
+                    </p>
+
+                    <ul>
+
+                        <li>نوع الجهاز وطرازه.</li>
+
+                        <li>إصدار نظام التشغيل.</li>
+
+                        <li>إصدار التطبيق.</li>
+
+                        <li>بيانات تشخيص الأخطاء والأعطال، إن كانت خدمة
+                            التشخيص مفعلة.</li>
+
+                        <li>المعلومات التقنية المتعلقة بعرض الإعلانات،
+                            إذا كانت خدمة إعلانية مدمجة.</li>
+
+                    </ul>
+
+                    <div class="info-box">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+
+                        <span>
+
+                            لا يعني ذكر نوع معين من البيانات أن التطبيق
+                            يجمعه بالضرورة. يعتمد ذلك على الميزات والخدمات
+                            المفعلة في الإصدار الفعلي من التطبيق.
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 3 -->
+
+            <section class="policy-section" id="section-3">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم الثالث</span>
+
+                        <h2>المعلومات التي يقدمها المستخدم</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        قد يقدم المستخدم معلومات أكاديمية يدوياً
+                        من خلال واجهة التطبيق، مثل العلامات والمعاملات
+                        والأرصدة وعدد المواد.
+
+                    </p>
+
+                    <p>
+
+                        تستخدم هذه المعلومات لتنفيذ العمليات الحسابية
+                        المطلوبة وعرض النتائج المتعلقة بالمعدل الجامعي.
+
+                    </p>
+
+                    <h3 class="subheading">طبيعة هذه المعلومات</h3>
+
+                    <ul>
+
+                        <li>
+
+                            العلامات التي تدخلها ليست بالضرورة بيانات
+                            يتم إرسالها إلى خادم خارجي.
+
+                        </li>
+
+                        <li>
+
+                            قد تتم معالجة البيانات محلياً على الجهاز
+                            أو عبر خوادم خارجية، وفقاً للبنية التقنية
+                            المعتمدة في الإصدار الفعلي.
+
+                        </li>
+
+                        <li>
+
+                            لا ينبغي إدخال كلمات المرور أو المعلومات
+                            البنكية أو أي معلومات شخصية حساسة في حقول
+                            التطبيق المخصصة للعلامات والمواد.
+
+                        </li>
+
+                    </ul>
+
+                    <p>
+
+                        يتحمل المستخدم مسؤولية التأكد من صحة العلامات
+                        والمعاملات والأرصدة التي يدخلها، لأن النتائج
+                        تعتمد على المعلومات المدخلة.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 4 -->
+
+            <section class="policy-section" id="section-4">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+                            <path d="M8 7h8M8 11h8"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم الرابع</span>
+
+                        <h2>كيفية استخدام المعلومات</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        يتم استخدام المعلومات المرتبطة بالتطبيق
+                        للأغراض التي تتوافق مع وظائفه الأساسية
+                        وتشغيل خدماته.
+
+                    </p>
+
+                    <h3 class="subheading">الأغراض الأساسية</h3>
+
+                    <ul class="check-list">
+
+                        <li>حساب المعدلات الفصلية والسنوية.</li>
+
+                        <li>معالجة العلامات والمعاملات والأرصدة.</li>
+
+                        <li>عرض النتائج والمعلومات الأكاديمية.</li>
+
+                        <li>توفير وظائف التطبيق وتحسين تجربة الاستخدام.</li>
+
+                        <li>اكتشاف الأخطاء التقنية ومعالجتها إذا كانت
+                            أدوات التشخيص مستخدمة.</li>
+
+                        <li>عرض الإعلانات عند استخدام خدمة إعلانية مدمجة.</li>
+
+                        <li>الحفاظ على استقرار التطبيق وأدائه.</li>
+
+                    </ul>
+
+                    <p>
+
+                        لا ينبغي استخدام البيانات لأغراض لا تتوافق
+                        مع الغرض الذي جُمعت من أجله، إلا وفق أساس
+                        مشروع ومناسب وبعد توضيح ذلك للمستخدم عند الاقتضاء.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 5 -->
+
+            <section class="policy-section" id="section-5">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/>
+                            <path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم الخامس</span>
+
+                        <h2>تخزين البيانات ومعالجتها</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        تختلف طريقة تخزين المعلومات ومعالجتها
+                        بحسب طبيعة البيانات والوظائف المتاحة
+                        في التطبيق.
+
+                    </p>
+
+                    <h3 class="subheading">المعالجة المحلية</h3>
+
+                    <p>
+
+                        إذا كانت البيانات تتم معالجتها محلياً،
+                        فإن عمليات الحساب تتم على الجهاز باستخدام
+                        المعلومات التي يدخلها المستخدم.
+
+                        وقد يتم حفظ بعض المعلومات على الجهاز
+                        إذا كانت ميزة الحفظ المحلي مفعلة.
+
+                    </p>
+
+                    <h3 class="subheading">المعالجة الخارجية</h3>
+
+                    <p>
+
+                        إذا كان التطبيق يستخدم خوادم أو خدمات
+                        تابعة لأطراف ثالثة، فقد تتم معالجة بعض
+                        المعلومات أو نقلها إليها لتوفير وظائف
+                        محددة، وفقاً لطريقة التكامل وإعدادات الخدمة.
+
+                    </p>
+
+                    <p>
+
+                        تخضع المعلومات التي تتم معالجتها بواسطة
+                        هذه الخدمات لشروط وسياسات الخصوصية الخاصة
+                        بمقدميها، بالإضافة إلى الالتزامات الواردة
+                        في هذه السياسة بحسب دور كل طرف.
+
+                    </p>
+
+                    <div class="info-box">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+
+                        <span>
+
+                            يجب مراجعة إعدادات التطبيق وبنيته التقنية
+                            الفعلية لتحديد مكان تخزين بيانات المستخدم
+                            بدقة، وعدم اعتبار المعالجة المحلية أو
+                            السحابية أمراً مؤكداً دون التحقق منه.
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 6 -->
+
+            <section class="policy-section" id="section-6">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <circle cx="18" cy="5" r="3"/>
+                            <circle cx="6" cy="12" r="3"/>
+                            <circle cx="18" cy="19" r="3"/>
+                            <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم السادس</span>
+
+                        <h2>مشاركة البيانات مع أطراف ثالثة</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        لا تتم مشاركة البيانات بصورة تلقائية مع
+                        جميع الأطراف الخارجية لمجرد استخدام التطبيق.
+                        وقد تتم معالجة بعض المعلومات بواسطة جهات
+                        خارجية عند الحاجة إلى تقديم خدمة معينة.
+
+                    </p>
+
+                    <p>
+
+                        تشمل الفئات المحتملة لمقدمي الخدمات:
+
+                    </p>
+
+                    <ul>
+
+                        <li>
+
+                            <strong>مزودو خدمات الإعلانات:</strong>
+                            إذا كان التطبيق يعرض إعلانات من خلال
+                            شبكات إعلانية خارجية.
+
+                        </li>
+
+                        <li>
+
+                            <strong>مزودو الخدمات التقنية:</strong>
+                            إذا تم استخدام خدمات خارجية للاستضافة
+                            أو معالجة البيانات أو تشغيل ميزات محددة.
+
+                        </li>
+
+                        <li>
+
+                            <strong>مزودو خدمات التشخيص والتحليلات:</strong>
+                            إذا كانت هذه الخدمات مدمجة ومفعلة في التطبيق.
+
+                        </li>
+
+                    </ul>
+
+                    <p>
+
+                        قد تتم مشاركة المعلومات عندما يكون ذلك ضرورياً
+                        لتقديم الخدمة المطلوبة، أو للامتثال لالتزام
+                        قانوني واجب التطبيق، أو لحماية الحقوق والمصالح
+                        المشروعة وفقاً للقوانين المعمول بها.
+
+                    </p>
+
+                    <p>
+
+                        لا يجوز اعتبار هذه الفئات قائمة بالخدمات
+                        المستخدمة فعلياً إلا بعد التحقق من مكتبات
+                        التطبيق واتصالاته وإعداداته.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 7 -->
+
+            <section class="policy-section" id="section-7">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M3 11v2a1 1 0 0 0 1 1h3l11 5V5L7 10H4a1 1 0 0 0-1 1Z"/>
+                            <path d="M7 14l1.5 6H13l-2-4.5"/>
+                            <path d="M21 9v6"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم السابع</span>
+
+                        <h2>خدمات الإعلانات</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        قد يستخدم التطبيق خدمات إعلانية خارجية
+                        لعرض الإعلانات بهدف دعم استمرارية تطوير
+                        التطبيق وتوفير بعض وظائفه للمستخدمين.
+
+                    </p>
+
+                    <p>
+
+                        إذا كانت شبكة إعلانية مدمجة في التطبيق،
+                        فقد تقوم بمعالجة بعض البيانات التقنية
+                        اللازمة لتقديم الإعلانات وقياس أدائها،
+                        وفقاً لسياساتها وإعداداتها.
+
+                    </p>
+
+                    <h3 class="subheading">المعلومات التي قد تعالجها الشبكات الإعلانية</h3>
+
+                    <ul>
+
+                        <li>معرفات الإعلانات، وفقاً لإعدادات الجهاز.</li>
+
+                        <li>معلومات تقنية عن الجهاز ونظام التشغيل.</li>
+
+                        <li>معلومات مرتبطة بطلب الإعلان وعرضه.</li>
+
+                        <li>بيانات تقريبية عن التفاعل مع الإعلانات،
+                            بحسب الخدمة المستخدمة.</li>
+
+                    </ul>
+
+                    <h3 class="subheading">الإعلانات المخصصة وغير المخصصة</h3>
+
+                    <p>
+
+                        قد تعتمد طبيعة الإعلانات المعروضة على
+                        إعدادات الخدمة الإعلانية، والخيارات
+                        المتاحة للمستخدم، ومتطلبات الموافقة
+                        المعمول بها.
+
+                        وقد تختلف الإعلانات المخصصة عن الإعلانات
+                        غير المخصصة من حيث البيانات المستخدمة
+                        في اختيار الإعلان.
+
+                    </p>
+
+                    <div class="info-box">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+
+                        <span>
+
+                            يجب تعديل هذا القسم إذا كان التطبيق
+                            لا يستخدم أي شبكة إعلانية، أو إذا كانت
+                            إعدادات الإعلانات الفعلية تختلف عما ورد هنا.
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 8 -->
+
+            <section class="policy-section" id="section-8">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z"/>
+                            <path d="M9 12h6M12 9v6"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم الثامن</span>
+
+                        <h2>خدمات Google AdMob</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        <strong>هذا القسم ينطبق فقط إذا كان التطبيق
+                        يستخدم Google AdMob فعلياً.</strong>
+
+                        Google AdMob هي خدمة إعلانية تابعة لشركة
+                        Google، وتتيح لمطوري التطبيقات عرض الإعلانات
+                        داخل تطبيقاتهم.
+
+                    </p>
+
+                    <p>
+
+                        عند دمج AdMob واستخدامه، قد تتم معالجة
+                        بعض المعلومات بواسطة Google أو شركائها
+                        لتقديم الإعلانات وقياس فعاليتها ومكافحة
+                        الاحتيال الإعلاني.
+
+                    </p>
+
+                    <h3 class="subheading">أنواع المعلومات المحتملة</h3>
+
+                    <ul>
+
+                        <li>معرفات الإعلانات المتاحة على الجهاز.</li>
+
+                        <li>معلومات الجهاز ونظام التشغيل.</li>
+
+                        <li>عنوان IP، وفقاً لطريقة معالجة الخدمة.</li>
+
+                        <li>معلومات تتعلق بطلبات الإعلانات وعرضها.</li>
+
+                        <li>معلومات تشخيصية وأداء مرتبطة بالإعلانات.</li>
+
+                    </ul>
+
+                    <h3 class="subheading">سياسة خصوصية Google</h3>
+
+                    <p>
+
+                        لمزيد من المعلومات حول كيفية تعامل Google
+                        مع البيانات، يمكنك الاطلاع على سياسة
+                        الخصوصية الرسمية الخاصة بها:
+
+                    </p>
+
+                    <p>
+
+                        <a href="https://policies.google.com/privacy"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           style="color:var(--primary);font-weight:750;">
+
+                            سياسة خصوصية Google الرسمية ↗
+
+                        </a>
+
+                    </p>
+
+                    <p>
+
+                        ويمكن الاطلاع على معلومات حول كيفية استخدام
+                        Google للمعلومات من التطبيقات والمواقع
+                        التي تستخدم خدماتها من خلال:
+
+                    </p>
+
+                    <p>
+
+                        <a href="https://policies.google.com/technologies/partner-sites"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           style="color:var(--primary);font-weight:750;">
+
+                            كيفية استخدام Google للمعلومات ↗
+
+                        </a>
+
+                    </p>
+
+                    <p>
+
+                        إذا لم يكن Google AdMob مستخدماً في التطبيق،
+                        فيجب حذف هذا القسم أو تعديله قبل نشر السياسة.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 9 -->
+
+            <section class="policy-section" id="section-9">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <rect x="5" y="2" width="14" height="20" rx="2"/>
+                            <path d="M9 18h6"/>
+                            <path d="M12 6v6M9 9h6"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم التاسع</span>
+
+                        <h2>أذونات التطبيق</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        قد يحتاج التطبيق إلى أذونات معينة من نظام
+                        Android لتشغيل بعض وظائفه أو الخدمات
+                        المدمجة فيه.
+
+                    </p>
+
+                    <p>
+
+                        يتم تحديد الأذونات المطلوبة وفقاً للميزات
+                        المستخدمة فعلياً، ولا ينبغي طلب أذونات
+                        لا ترتبط بوظائف التطبيق.
+
+                    </p>
+
+                    <h3 class="subheading">مبدأ استخدام الأذونات</h3>
+
+                    <ul>
+
+                        <li>طلب الأذونات الضرورية فقط عند الحاجة إليها.</li>
+
+                        <li>توضيح الغرض من الأذونات التي تتطلب موافقة المستخدم.</li>
+
+                        <li>احترام قرارات المستخدم المتعلقة بمنح الأذونات
+                            أو رفضها.</li>
+
+                        <li>عدم استخدام أي إذن لغرض مختلف عن الغرض
+                            الذي تم طلبه من أجله.</li>
+
+                    </ul>
+
+                    <p>
+
+                        قد تختلف الأذونات من إصدار إلى آخر وفقاً
+                        للميزات والخدمات المضافة.
+
+                        يمكنك مراجعة أذونات التطبيق من إعدادات
+                        جهاز Android.
+
+                    </p>
+
+                    <div class="info-box">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+
+                        <span>
+
+                            لم يتم إدراج أذونات محددة هنا لأن تحديدها
+                            يتطلب مراجعة ملف AndroidManifest.xml
+                            والاعتماديات الفعلية للتطبيق.
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 10 -->
+
+            <section class="policy-section" id="section-10">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            <circle cx="12" cy="16" r="1"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم العاشر</span>
+
+                        <h2>حماية البيانات</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        نولي أهمية كبيرة لحماية المعلومات المرتبطة
+                        باستخدام التطبيق، ونسعى إلى اعتماد تدابير
+                        تقنية وتنظيمية مناسبة للحد من مخاطر الوصول
+                        غير المصرح به أو التعديل أو الفقدان أو الكشف
+                        غير المشروع عن البيانات.
+
+                    </p>
+
+                    <p>
+
+                        تختلف التدابير الأمنية بحسب طبيعة البيانات
+                        وطريقة تخزينها ومعالجتها.
+
+                    </p>
+
+                    <h3 class="subheading">إجراءات الحماية</h3>
+
+                    <ul>
+
+                        <li>استخدام ممارسات تطوير برمجية تهدف إلى
+                            تقليل الأخطاء والثغرات.</li>
+
+                        <li>الاستفادة من آليات الحماية التي توفرها
+                            منصة Android.</li>
+
+                        <li>تقييد الوصول إلى البيانات عند استخدام
+                            خوادم أو خدمات خارجية، وفقاً لإعداداتها.</li>
+
+                        <li>الاستفادة من وسائل الاتصال الآمنة عند
+                            نقل البيانات عبر الشبكة، إذا كان النقل
+                            مستخدماً.</li>
+
+                    </ul>
+
+                    <p>
+
+                        رغم اتخاذ التدابير المناسبة، لا يمكن ضمان
+                        أمان مطلق لأي نظام معلوماتي أو وسيلة اتصال
+                        إلكترونية.
+
+                        لذلك لا يمكن تقديم ضمان بأن البيانات ستكون
+                        محمية من جميع المخاطر المحتملة.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 11 -->
+
+            <section class="policy-section" id="section-11">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M3 6h18"/>
+                            <path d="M8 6V4h8v2"/>
+                            <path d="m19 6-1 14H6L5 6"/>
+                            <path d="M10 11v5M14 11v5"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم الحادي عشر</span>
+
+                        <h2>الاحتفاظ بالبيانات وحذفها</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        تعتمد مدة الاحتفاظ بالمعلومات على طبيعة
+                        البيانات وطريقة معالجتها والغرض من استخدامها.
+
+                    </p>
+
+                    <h3 class="subheading">البيانات المحفوظة محلياً</h3>
+
+                    <p>
+
+                        إذا كان التطبيق يحفظ المعلومات على الجهاز،
+                        فقد يؤدي حذف بيانات التطبيق أو إلغاء تثبيته
+                        إلى إزالة البيانات المحلية المرتبطة به،
+                        بحسب آلية التخزين المستخدمة.
+
+                    </p>
+
+                    <h3 class="subheading">البيانات لدى الخدمات الخارجية</h3>
+
+                    <p>
+
+                        إذا تمت معالجة معلومات بواسطة خدمات خارجية،
+                        فإن الاحتفاظ بها وحذفها يخضعان أيضاً
+                        لسياسات وإجراءات مقدمي تلك الخدمات،
+                        وفقاً للعقود والإعدادات والقوانين المعمول بها.
+
+                    </p>
+
+                    <h3 class="subheading">طلبات الحذف</h3>
+
+                    <p>
+
+                        إذا كانت هناك بيانات شخصية محفوظة خارج
+                        الجهاز، يمكنك التواصل معنا لطلب توضيح
+                        طريقة حذفها أو تقديم طلب الحذف عند
+                        انطباق ذلك.
+
+                    </p>
+
+                    <div class="info-box">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+
+                        <span>
+
+                            حذف التطبيق من الجهاز لا يعني بالضرورة
+                            حذف أي معلومات سبق أن تمت معالجتها
+                            بواسطة طرف خارجي.
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 12 -->
+
+            <section class="policy-section" id="section-12">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                            <path d="M8 8h.01M16 8h.01"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم الثاني عشر</span>
+
+                        <h2>خصوصية الأطفال</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        التطبيق مخصص للاستخدام التعليمي المرتبط
+                        بحساب المعدلات الجامعية.
+
+                        ولا يهدف إلى جمع المعلومات الشخصية من
+                        الأطفال دون السن المسموح به وفقاً للقوانين
+                        المعمول بها.
+
+                    </p>
+
+                    <p>
+
+                        لا نسعى إلى جمع بيانات شخصية من الأطفال
+                        دون موافقة ولي الأمر عندما تكون هذه
+                        الموافقة مطلوبة قانونياً.
+
+                    </p>
+
+                    <p>
+
+                        إذا تبين لولي أمر أو وصي قانوني أن طفلاً
+                        قدم معلومات شخصية بطريقة لا تتوافق
+                        مع المتطلبات القانونية، يمكنه التواصل
+                        معنا لطلب مراجعة الأمر واتخاذ الإجراءات
+                        المناسبة عند الاقتضاء.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 13 -->
+
+            <section class="policy-section" id="section-13">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                            <path d="m8 12 2.5 2.5L16 9"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم الثالث عشر</span>
+
+                        <h2>حقوق المستخدم</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        وفقاً للقوانين المعمول بها وطبيعة البيانات
+                        التي تتم معالجتها، قد يتمتع المستخدم
+                        بمجموعة من الحقوق المتعلقة بمعلوماته الشخصية.
+
+                    </p>
+
+                    <h3 class="subheading">تشمل هذه الحقوق عند انطباقها:</h3>
+
+                    <ul class="check-list">
+
+                        <li>
+
+                            <strong>حق المعرفة:</strong>
+                            معرفة طبيعة المعلومات الشخصية التي
+                            تتم معالجتها وأغراض استخدامها.
+
+                        </li>
+
+                        <li>
+
+                            <strong>حق الوصول:</strong>
+                            طلب الاطلاع على البيانات الشخصية
+                            المتعلقة بالمستخدم عندما يكون ذلك متاحاً
+                            ومسموحاً قانونياً.
+
+                        </li>
+
+                        <li>
+
+                            <strong>حق التصحيح:</strong>
+                            طلب تصحيح المعلومات الشخصية غير الدقيقة.
+
+                        </li>
+
+                        <li>
+
+                            <strong>حق الحذف:</strong>
+                            طلب حذف البيانات الشخصية في الحالات
+                            التي يسمح بها القانون.
+
+                        </li>
+
+                        <li>
+
+                            <strong>حق الاعتراض:</strong>
+                            الاعتراض على بعض عمليات المعالجة
+                            عندما يمنح القانون هذا الحق.
+
+                        </li>
+
+                        <li>
+
+                            <strong>حق سحب الموافقة:</strong>
+                            سحب الموافقة عندما تستند المعالجة
+                            إلى موافقة المستخدم.
+
+                        </li>
+
+                    </ul>
+
+                    <p>
+
+                        لممارسة أي من هذه الحقوق، يمكنك التواصل
+                        معنا عبر البريد الإلكتروني الموضح في
+                        قسم التواصل.
+
+                        وقد نحتاج إلى التحقق من هوية مقدم الطلب
+                        قبل تنفيذ بعض الطلبات، حفاظاً على خصوصية
+                        البيانات ومنع الوصول غير المصرح به.
+
+                    </p>
+
+                    <p>
+
+                        لا تؤثر هذه السياسة على الحقوق التي
+                        يمنحها القانون للمستخدم ولا تهدف إلى
+                        الحد منها.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 14 -->
+
+            <section class="policy-section" id="section-14">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+                            <path d="m5.6 5.6 2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/>
+                            <circle cx="12" cy="12" r="5"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم الرابع عشر</span>
+
+                        <h2>التعديلات على سياسة الخصوصية</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p>
+
+                        قد نقوم بتحديث سياسة الخصوصية من وقت
+                        لآخر لتعكس التغييرات التي تطرأ على
+                        التطبيق أو الخدمات المرتبطة به أو
+                        المتطلبات القانونية والتنظيمية.
+
+                    </p>
+
+                    <p>
+
+                        عند إجراء تغييرات، سيتم تحديث تاريخ
+                        آخر تعديل الموضح في أعلى هذه الصفحة.
+
+                    </p>
+
+                    <p>
+
+                        ننصح المستخدم بمراجعة هذه الصفحة
+                        بشكل دوري للاطلاع على أي تحديثات
+                        أو تغييرات مهمة.
+
+                    </p>
+
+                    <p>
+
+                        قد يتم تقديم إشعار إضافي داخل التطبيق
+                        عندما تكون التغييرات جوهرية ويكون
+                        الإشعار مناسباً أو مطلوباً.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 15 -->
+
+            <section class="policy-section" id="section-15">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                            <path d="m3 7 9 6 9-6"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="section-heading-text">
+
+                        <span class="section-number">القسم الخامس عشر</span>
+
+                        <h2>التواصل معنا</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="section-content">
+
+                    <p class="translation-disclosure">
+                        ملاحظة: الترجمة المتاحة في هذه الصفحة آلية وتُقدَّم عبر خدمة خارجية. قد يُرسل نص الصفحة إلى مزوّد خدمة الترجمة عند اختيار لغة أخرى. النص العربي هو النسخة الأصلية المعتمدة.
+                    </p>
+
+                    <p>
+
+                        نرحب باستفساراتك وملاحظاتك المتعلقة
+                        بسياسة الخصوصية أو كيفية التعامل مع
+                        المعلومات والبيانات أثناء استخدام
+                        تطبيق حاسبة المعدل الجامعي.
+
+                    </p>
+
+                    <p>
+
+                        إذا كانت لديك أسئلة حول هذه السياسة،
+                        أو ترغب في تقديم طلب متعلق ببياناتك
+                        الشخصية، يمكنك التواصل معنا عبر
+                        البريد الإلكتروني التالي.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONTACT CARD -->
+
+            <div class="contact-card">
+
+                <div class="contact-card-content">
+
+                    <h2>هل لديك سؤال حول خصوصيتك؟</h2>
+
+                    <p>
+
+                        نحن مستعدون للاستماع إلى استفساراتك
+                        ومساعدتك في فهم كيفية التعامل مع
+                        المعلومات المرتبطة باستخدام التطبيق.
+
+                    </p>
+
+                    <a
+                        class="contact-email notranslate"
+                        href="mailto:fynex8550@gmail.com"
+                        aria-label="إرسال رسالة إلى permis​​dz support">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                            <path d="m3 7 9 6 9-6"/>
+                        </svg>
+
+                        fynex8550@gmail.com
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-inner">
+
+            <div class="footer-top">
+
+                <a href="#top" class="footer-brand">
+
+                    <div class="brand-logo">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="17" rx="3"/>
+                            <path d="M8 2v4M16 2v4M3 10h18"/>
+                            <path d="m8 15 2.5 2.5L16 12"/>
+                        </svg>
+
+                    </div>
+
+                    <span class="footer-brand-name">
+                        حاسبة المعدل الجامعي
+                    </span>
+
+                </a>
+
+                <nav class="footer-links" aria-label="روابط الصفحة">
+
+                    <a href="#section-1">المقدمة</a>
+
+                    <a href="#section-13">حقوق المستخدم</a>
+
+                    <a href="#section-15">اتصل بنا</a>
+
+                    <a href="#top">العودة للأعلى ↑</a>
+
+                </nav>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="currentYear">2026</span>
+                    <strong>حاسبة المعدل الجامعي</strong>.
+                    جميع الحقوق محفوظة.
+                </p>
+
+                <p>
+                    صُممت هذه الصفحة لتوفير الشفافية وحماية الخصوصية.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BACK TO TOP BUTTON -->
+
+    <button
+        class="back-to-top"
+        id="backToTop"
+        type="button"
+        aria-label="العودة إلى أعلى الصفحة"
+        title="العودة إلى الأعلى">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+
+    </button>
+
+
+    <!-- TOAST -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+
+        تم نسخ رابط الصفحة بنجاح
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        "use strict";
+
+        /* =========================================
+           1. DOM ELEMENTS
+        ========================================= */
+
+        const themeToggle = document.getElementById("themeToggle");
+
+        const themeIcon = document.getElementById("themeIcon");
+
+        const copyLinkBtn = document.getElementById("copyLinkBtn");
+
+        const backToTop = document.getElementById("backToTop");
+
+        const toast = document.getElementById("toast");
+
+        const tocLinks = document.querySelectorAll(".toc-link");
+
+        const sections = document.querySelectorAll(".policy-section");
+
+
+        /* =========================================
+           2. DARK MODE / LIGHT MODE
+        ========================================= */
+
+        const moonIcon = `
+            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+        `;
+
+        const sunIcon = `
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
+        `;
+
+
+        function updateThemeIcon(theme) {
+
+            if (theme === "dark") {
+
+                themeIcon.innerHTML = sunIcon;
+
+                themeToggle.setAttribute(
+                    "aria-label",
+                    "تفعيل الوضع الفاتح"
+                );
+
+                themeToggle.setAttribute(
+                    "title",
+                    "تفعيل الوضع الفاتح"
+                );
+
+            } else {
+
+                themeIcon.innerHTML = moonIcon;
+
+                themeToggle.setAttribute(
+                    "aria-label",
+                    "تفعيل الوضع الداكن"
+                );
+
+                themeToggle.setAttribute(
+                    "title",
+                    "تفعيل الوضع الداكن"
+                );
+
+            }
+
+        }
+
+
+        function applyTheme(theme) {
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                theme
+            );
+
+            document.querySelector(
+                'meta[name="theme-color"]'
+            ).setAttribute(
+                "content",
+                theme === "dark" ? "#0b1120" : "#f8fafc"
+            );
+
+            updateThemeIcon(theme);
+
+        }
+
+
+        function getSavedTheme() {
+
+            try {
+
+                const savedTheme = localStorage.getItem(
+                    "university-gpa-theme"
+                );
+
+                if (savedTheme === "dark" || savedTheme === "light") {
+                    return savedTheme;
+                }
+
+            } catch (error) {
+
+                console.warn(
+                    "تعذر قراءة إعدادات المظهر.",
+                    error
+                );
+
+            }
+
+            return window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+
+        }
+
+
+        let currentTheme = getSavedTheme();
+
+        applyTheme(currentTheme);
+
+
+        themeToggle.addEventListener("click", function () {
+
+            currentTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            applyTheme(currentTheme);
+
+            try {
+
+                localStorage.setItem(
+                    "university-gpa-theme",
+                    currentTheme
+                );
+
+            } catch (error) {
+
+                console.warn(
+                    "تعذر حفظ إعدادات المظهر.",
+                    error
+                );
+
+            }
+
+        });
+
+
+        /* =========================================
+           3. SMOOTH NAVIGATION
+        ========================================= */
+
+        tocLinks.forEach(function (link) {
+
+            link.addEventListener("click", function (event) {
+
+                const targetId = this.getAttribute("href");
+
+                const target = document.querySelector(targetId);
+
+                if (!target) {
+                    return;
+                }
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+
+                    behavior: window.matchMedia(
+                        "(prefers-reduced-motion: reduce)"
+                    ).matches ? "auto" : "smooth",
+
+                    block: "start"
+
+                });
+
+                history.replaceState(
+                    null,
+                    "",
+                    targetId
+                );
+
+            });
+
+        });
+
+
+        /* =========================================
+           4. ACTIVE SECTION ON SCROLL
+        ========================================= */
+
+        const sectionObserver = new IntersectionObserver(
+
+            function (entries) {
+
+                entries.forEach(function (entry) {
+
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+
+                    const activeId = entry.target.id;
+
+                    tocLinks.forEach(function (link) {
+
+                        const linkTarget = link.getAttribute("href");
+
+                        const isActive =
+                            linkTarget === "#" + activeId;
+
+                        link.classList.toggle(
+                            "active",
+                            isActive
+                        );
+
+                        if (isActive) {
+
+                            link.setAttribute(
+                                "aria-current",
+                                "location"
+                            );
+
+                        } else {
+
+                            link.removeAttribute(
+                                "aria-current"
+                            );
+
+                        }
+
+                    });
+
+                });
+
+            },
+
+            {
+
+                root: null,
+
+                rootMargin: "-15% 0px -70% 0px",
+
+                threshold: 0
+
+            }
+
+        );
+
+
+        sections.forEach(function (section) {
+
+            sectionObserver.observe(section);
+
+        });
+
+
+        /* =========================================
+           5. BACK TO TOP
+        ========================================= */
+
+        function handleScroll() {
+
+            if (window.scrollY > 400) {
+
+                backToTop.classList.add("visible");
+
+            } else {
+
+                backToTop.classList.remove("visible");
+
+            }
+
+        }
+
+
+        window.addEventListener(
+            "scroll",
+            handleScroll,
+            { passive: true }
+        );
+
+
+        backToTop.addEventListener("click", function () {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches ? "auto" : "smooth"
+
+            });
+
+        });
+
+
+        /* =========================================
+           6. COPY PAGE URL
+        ========================================= */
+
+        let toastTimeout;
+
+
+        function showToast(message) {
+
+            toast.textContent = message;
+
+            toast.classList.add("show");
+
+            clearTimeout(toastTimeout);
+
+            toastTimeout = setTimeout(function () {
+
+                toast.classList.remove("show");
+
+            }, 2500);
+
+        }
+
+
+        async function copyPageURL() {
+
+            const pageURL = window.location.href;
+
+            try {
+
+                if (navigator.clipboard && window.isSecureContext) {
+
+                    await navigator.clipboard.writeText(pageURL);
+
+                } else {
+
+                    const temporaryInput =
+                        document.createElement("textarea");
+
+                    temporaryInput.value = pageURL;
+
+                    temporaryInput.setAttribute("readonly", "");
+
+                    temporaryInput.style.position = "fixed";
+                    temporaryInput.style.opacity = "0";
+
+                    document.body.appendChild(temporaryInput);
+
+                    temporaryInput.select();
+
+                    const copied = document.execCommand("copy");
+
+                    temporaryInput.remove();
+
+                    if (!copied) {
+                        throw new Error("Copy failed");
+                    }
+
+                }
+
+                showToast("تم نسخ رابط الصفحة بنجاح");
+
+            } catch (error) {
+
+                showToast("تعذر نسخ الرابط، يرجى نسخه يدوياً");
+
+                console.error(
+                    "Copy error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        copyLinkBtn.addEventListener(
+            "click",
+            copyPageURL
+        );
+
+
+        /* =========================================
+           7. DYNAMIC COPYRIGHT YEAR
+        ========================================= */
+
+        document.getElementById(
+            "currentYear"
+        ).textContent = new Date().getFullYear();
+
+
+        /* =========================================
+           8. INITIALIZATION
+        ========================================= */
+
+        handleScroll();
+
+
+        /* =========================================
+           9. PRINT SUPPORT
+        ========================================= */
+
+        window.addEventListener("beforeprint", function () {
+
+            document.documentElement.setAttribute(
+                "data-print-theme",
+                "light"
+            );
+
+        });
+
+
+        window.addEventListener("afterprint", function () {
+
+            document.documentElement.removeAttribute(
+                "data-print-theme"
+            );
+
+        });
+
+    </script>
+
+    <!-- GTranslate: automatic page translation (Arabic + English). -->
+    <script>
+        window.gtranslateSettings = {
+            "default_language": "ar",
+            "languages": ["ar", "en"],
+            "wrapper_selector": ".gtranslate_wrapper",
+            "switcher_horizontal_position": "inline",
+            "switcher_vertical_position": "top",
+            "alt_flags": {"en": "usa"}
+        };
+    </script>
+    <script
+        src="https://cdn.gtranslate.net/widgets/latest/dropdown.js"
+        defer
+        onerror="console.error('GTranslate could not be loaded. Check the network connection or content blocker.');">
+    </script>
+
+</body>
+</html>
